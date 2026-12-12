@@ -1,0 +1,27 @@
+
+name: History Shorts Generator
+
+on:
+  workflow_dispatch:
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate history script
+        run: python main.py
+
+      - name: Save generated script
+        uses: actions/upload-artifact@v4
+        with:
+          name: history-short
+          path: short.txt
